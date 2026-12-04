@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """把文字/文件发到常用的 Telegram bot + 频道（默认 env 文件里 TG_CHAT_ID 指的群）。只用标准库。
 
-配置：读 tg-claude 配置里 telegram.env_file 的 TG_BOT_TOKEN、TG_CHAT_ID（只解析不执行）；
+配置：读 tg-claude 配置里 telegram.env_file 的 TG_BOT_TOKEN、TG_CHAT_ID（只解析不执行；没有 TG_CHAT_ID 时用配置里第一个调度群）；
       环境变量 TG_ENV_FILE 可换文件，TG_BOT_TOKEN / TG_CHAT_ID 环境变量优先。
 
 用法：
@@ -93,7 +93,7 @@ def load_conf():
     env_file = CFG.ENV_FILE
     conf = CFG.read_env()
     bot = os.environ.get("TG_BOT_TOKEN") or conf.get("TG_BOT_TOKEN")
-    chat = os.environ.get("TG_CHAT_ID") or conf.get("TG_CHAT_ID")
+    chat = os.environ.get("TG_CHAT_ID") or conf.get("TG_CHAT_ID") or (str(CFG.MAIN_CHAT) if CFG.MAIN_CHAT else "")   # 默认：配置里第一个调度群
     if not bot or not chat:
         sys.exit(f"错误：缺 TG_BOT_TOKEN 或 TG_CHAT_ID（查看 {env_file}）")
     return bot, chat

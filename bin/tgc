@@ -1,0 +1,5 @@
+#!/bin/sh
+# tg-claude 安装与体检命令；macOS 上用系统自带的 /usr/bin/python3（服务也用它跑）
+D=$(cd "$(dirname "$0")/.." && pwd -P)
+PY=${TGC_PYTHON:-/usr/bin/python3}; [ -x "$PY" ] || PY=python3
+exec "$PY" "$D/src/tgc.py" "$@"

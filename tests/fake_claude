@@ -3,6 +3,7 @@
 D="${FAKE_CLAUDE_DIR:?}"
 printf '%s\n' "$*" >> "$D/claude-calls.log"
 case " $* " in
+  *" --version "*) echo "2.1.336 (Claude Code)" ;;
   *" agents "*) echo '[]' ;;
   *" -p "*) cat > "$D/claude-stdin.txt"; echo '{"type":"result","result":"已处理 1 条","is_error":false,"session_id":"00000000-0000-4000-8000-000000000001"}' ;;
   *" stop "*) echo stopped ;;

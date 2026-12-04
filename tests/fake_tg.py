@@ -41,7 +41,13 @@ class H(BaseHTTPRequestHandler):
                 if p.exists():
                     p.unlink()
         elif method == "getMe":
-            res = {"id": 1, "is_bot": True, "username": "fake_bot"}
+            res = {"id": 1, "is_bot": True, "username": "fake_bot", "can_read_all_group_messages": True}
+        elif method == "getWebhookInfo":
+            res = {"url": ""}
+        elif method == "getChat":
+            res = {"id": int(params.get("chat_id", 0)), "type": "supergroup", "title": "fake", "is_forum": True}
+        elif method == "getChatMember":
+            res = {"status": "administrator", "can_manage_topics": True, "can_delete_messages": True, "can_pin_messages": True}
         elif method in ("sendMessage", "sendDocument", "sendPhoto", "copyMessage", "forwardMessage"):
             res = {"message_id": nid(), "chat": {"id": int(params.get("chat_id", 0) or 0)}, "date": 0,
                    **({"message_thread_id": int(params["message_thread_id"])} if params.get("message_thread_id") else {})}
