@@ -485,7 +485,10 @@ def create_topic(chat, name, sid, summary):
 def set_topic_icon(t, kind):
     if t.get("closed"):
         kind = "done"
-    if not t.get("thread") or t.get("topic_kind") == kind:
+    if not t.get("thread"):
+        return
+    if ICON_EMOJI.get(t.get("topic_kind")) == ICON_EMOJI.get(kind):   # 图标相同（done/stopped、idle/?）不用改
+        t["topic_kind"] = kind
         return
     try:
         api("editForumTopic", chat_id=t["chat"], message_thread_id=t["thread"], icon_custom_emoji_id=icon_id(kind))
@@ -493,9 +496,11 @@ def set_topic_icon(t, kind):
             pass   # 关话题在 autostop 里做（真正收尾时）
         t["topic_kind"] = kind
     except Exception as e:
-        log(f"改话题名失败 {t.get('name')} {scrub(e)}"[:300])
-        if "not modified" in str(e).lower():
+        msg = str(e).lower()
+        if "not modified" in msg or "not_modified" in msg:   # Telegram 回 TOPIC_NOT_MODIFIED：已经是这个图标
             t["topic_kind"] = kind
+            return
+        log(f"改话题图标失败 {t.get('name')} {scrub(e)}"[:300])
 
 
 # ---------- 即时回执（消息 509：替代固定的 👀 reaction） ----------
