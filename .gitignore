@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+/state/
+.env
+*.env
+secrets*
+config.local.json

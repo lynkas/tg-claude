@@ -1,0 +1,30 @@
+{
+  "general": {
+    "timezone": "Asia/Shanghai",
+    "state_dir": "~/.local/state/tg-claude",
+    "default_cwd": "~/tg-work",
+    "trust_roots": ["~/projects"],
+    "service_label": "tg-claude"
+  },
+  "telegram": {
+    "env_file": "~/.config/tg-claude/secrets.env",
+    "dispatch_chats": [-1001234567890],
+    "allowed_users": [123456789],
+    "legacy_listen": false,
+    "board_topic": "📋 任务看板"
+  },
+  "claude": {
+    "bin": "~/.local/bin/claude",
+    "dispatch_model": "sonnet",
+    "launch_via": "direct"
+  },
+  "media": {
+    "whisper": "",
+    "ffmpeg": "ffmpeg",
+    "whisper_model": "",
+    "whisper_lang": "zh"
+  },
+  "prompt": {
+    "local_file": "~/.config/tg-claude/prompt.local.md"
+  }
+}

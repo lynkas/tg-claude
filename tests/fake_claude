@@ -1,0 +1,10 @@
+#!/bin/sh
+# 假 claude：记录参数；agents 返回空列表；-p 返回调度成功的 JSON。
+D="${FAKE_CLAUDE_DIR:?}"
+printf '%s\n' "$*" >> "$D/claude-calls.log"
+case " $* " in
+  *" agents "*) echo '[]' ;;
+  *" -p "*) cat > "$D/claude-stdin.txt"; echo '{"type":"result","result":"已处理 1 条","is_error":false,"session_id":"00000000-0000-4000-8000-000000000001"}' ;;
+  *" stop "*) echo stopped ;;
+  *) echo ok ;;
+esac
