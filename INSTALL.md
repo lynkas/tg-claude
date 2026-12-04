@@ -24,7 +24,7 @@
 代码要放在用户主目录下。macOS 上 launchd 启动的服务读不到 `/Volumes/...` 里的东西，`~/` 下面若有软链接指向外接盘也一样。
 
 ```sh
-git clone <仓库地址> ~/tools/tg-claude-app
+git clone https://github.com/lynkas/tg-claude.git ~/tools/tg-claude-app
 cd ~/tools/tg-claude-app
 bin/tgc --help
 ```

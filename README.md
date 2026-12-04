@@ -11,7 +11,7 @@
 让你的 AI 助手（如 Claude Code）读 [`INSTALL.md`](INSTALL.md) 照做就行；人也可以照着做。大致步骤：
 
 ```sh
-git clone <仓库地址> ~/tools/tg-claude-app && cd ~/tools/tg-claude-app
+git clone https://github.com/lynkas/tg-claude.git ~/tools/tg-claude-app && cd ~/tools/tg-claude-app
 bin/tgc token                                  # 本人粘贴 bot token（不回显）
 bin/tgc ids                                    # 查群 id、用户 id
 bin/tgc init --chat <群id> --user <你的id>     # 写配置
